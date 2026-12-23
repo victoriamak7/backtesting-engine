@@ -1,5 +1,8 @@
+//data.rs is the data loader for the backtesting engine
+//it turns raw csv text into a structured data
 #[derive(Debug, Clone)] //{:?}, clone:duplicates; generates trait implementationss for a structs
 pub struct Candle {
+    //single day's data
     pub date: String,
     pub close: f64,
 }
@@ -12,6 +15,7 @@ pub enum DataError {
 }
 
 pub fn load_candles(path: &str) -> Result<Vec<Candle>, DataError> {
+    //reads and converts the csv
     let read = std::fs::read_to_string(path); //fs- file system, handles files in std; opens the file at path and reads text
     let contents = match read {
         Ok(contents) => contents,
